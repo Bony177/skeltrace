@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SkelTrace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">SkelTrace</div>
+        <ul>
+            <li><a href="#">Overview</a></li>
+            <li><a href="#">Features</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#" onclick="openOverlay()">Contact</a></li>
+        </ul>
+        <button class="nav-btn">Launch App</button>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div class="left">
+            <p class="tag">AI-POWERED SKELETON DETECTION</p>
+            <h1>Turn motion into data with real-time skeleton tracking</h1>
+            <p class="desc">
+                Upload an image and instantly visualize the human skeleton using advanced pose estimation powered by YOLO.
+            </p>
+
+            <form method="POST" enctype="multipart/form-data">
+                <input type="file" name="image" required>
+                <button type="submit" class="primary-btn">Generate Skeleton</button>
+            </form>
+        </div>
+
+        <div class="right">
+            {% if result_image %}
+                <img src="{{ url_for('static', filename='uploads/' + result_image) }}">
+            {% else %}
+                <div class="upload-placeholder">
+                    Upload your image to analyze pose
+                </div>
+            {% endif %}
+        </div>
+
+    </section>
+
+    <!-- OVERLAY -->
+    <div id="overlay" class="overlay">
+        <div class="overlay-content">
+            <h2>Contact</h2>
+            <p>Email: your@email.com</p>
+            <button onclick="closeOverlay()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        function openOverlay() {
+            document.getElementById("overlay").style.display = "flex";
+        }
+        function closeOverlay() {
+            document.getElementById("overlay").style.display = "none";
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0d0d0d;
+    color: white;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 60px;
+    align-items: center;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+.nav-btn {
+    background: #7c3aed;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    color: white;
+}
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    padding: 80px;
+}
+
+.left {
+    width: 50%;
+}
+
+.right {
+    width: 40%;
+}
+
+.tag {
+    color: #a78bfa;
+}
+
+.primary-btn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #7c3aed;
+    border: none;
+    border-radius: 20px;
+    color: white;
+    cursor: pointer;
+}
+
+.upload-placeholder {
+    background: #1f1f1f;
+    padding: 100px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+}
+
+.overlay-content {
+    background: #1f1f1f;
+    padding: 40px;
+    border-radius: 10px;
+}
